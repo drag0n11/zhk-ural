@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖК УРАЛ | Комфорт-класс в гармонии с городом</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2B4A3B',
+                        'primary-light': '#4A7A64',
+                        secondary: '#C47A4A',
+                        dark: '#0A0F0D',
+                        light: '#F5F3EF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite alternate',
+                        'morph': 'morph 8s ease-in-out infinite both alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        },
+                        morph: {
+                            '0%, 100%': { borderRadius: '40% 60% 70% 30% / 40% 50% 60% 50%' },
+                            '34%': { borderRadius: '70% 30% 50% 50% / 30% 30% 70% 70%' },
+                            '67%': { borderRadius: '100% 60% 60% 100% / 100% 100% 60% 60%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased bg-light dark:bg-dark text-[#1E1E1E] dark:text-white selection:bg-secondary selection:text-white">
+
+    <div class="ambient-bg" id="parallax-bg">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Background Texture" class="ambient-image opacity-5 dark:opacity-15">
+        <!-- Зеленый минерал -->
+        <div class="blob-shape bg-primary/40 dark:bg-primary w-[500px] h-[500px] top-[-10%] left-[-10%] parallax-layer mix-blend-multiply dark:mix-blend-screen" data-speed="0.05"></div>
+        <!-- Терракотовый акцент -->
+        <div class="blob-shape bg-secondary/30 dark:bg-secondary/40 w-[400px] h-[400px] top-[40%] right-[-5%] parallax-layer mix-blend-multiply dark:mix-blend-screen" data-speed="-0.03" style="animation-delay: -2s;"></div>
+        <!-- Светло-зеленое свечение -->
+        <div class="blob-shape bg-primary-light/20 dark:bg-primary-light/30 w-[600px] h-[600px] bottom-[-20%] left-[20%] parallax-layer mix-blend-multiply dark:mix-blend-screen" data-speed="0.02" style="animation-delay: -5s;"></div>
+    </div>
+
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 h-[80px] flex items-center glass-panel border-b-0 border-x-0 border-t-0">
+        <div class="w-full max-w-[1140px] mx-auto px-4 lg:px-0 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center gap-2 group lg:ml-10">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="lg:w-[36px] lg:h-[36px]" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" class="stroke-primary dark:stroke-white" stroke-width="2"/>
+                    <path d="M8 14L12 10L16 14" stroke="#C47A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-xl lg:text-2xl font-bold tracking-tight text-primary dark:text-white drop-shadow-md">ЖК УРАЛ</span>
+            </a>
+
+            <nav class="hidden md:flex gap-8 items-center">
+                <a href="#why-us" class="text-[15px] font-medium text-primary/80 dark:text-white/80 hover:text-primary dark:hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-secondary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">Преимущества</a>
+                <a href="#layouts" class="text-[15px] font-medium text-primary/80 dark:text-white/80 hover:text-primary dark:hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-secondary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">Планировки</a>
+                <a href="#infrastructure" class="text-[15px] font-medium text-primary/80 dark:text-white/80 hover:text-primary dark:hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-secondary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">Инфраструктура</a>
+                <a href="#contacts" class="text-[15px] font-medium text-primary/80 dark:text-white/80 hover:text-primary dark:hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-secondary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">Контакты</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4 lg:mr-10">
+                <a href="#contacts" class="btn-liquid primary inline-flex items-center justify-center px-[24px] py-[10px] text-white text-[14px] font-medium rounded-[8px]">
+                    Заказать звонок
+                </a>
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-full bg-primary/10 dark:bg-white/10 text-primary dark:text-white hover:bg-primary/20 dark:hover:bg-white/20 transition-all focus:outline-none">
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-primary dark:text-white focus:outline-none z-50">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 glass-panel z-40 transform -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pt-[100px] px-6 hidden">
+        <nav class="flex flex-col gap-6 mt-8 items-center text-center">
+            <a href="#why-us" class="mobile-link text-[22px] font-medium text-[#1E1E1E] dark:text-white pb-4 w-full border-b border-primary/10 dark:border-white/10">Преимущества</a>
+            <a href="#layouts" class="mobile-link text-[22px] font-medium text-[#1E1E1E] dark:text-white pb-4 w-full border-b border-primary/10 dark:border-white/10">Планировки</a>
+            <a href="#infrastructure" class="mobile-link text-[22px] font-medium text-[#1E1E1E] dark:text-white pb-4 w-full border-b border-primary/10 dark:border-white/10">Инфраструктура</a>
+            <a href="#contacts" class="mobile-link text-[22px] font-medium text-[#1E1E1E] dark:text-white pb-4 w-full border-b border-primary/10 dark:border-white/10">Контакты</a>
+            <a href="#contacts" class="mobile-link btn-liquid primary w-full px-[24px] py-[16px] text-[18px] font-medium rounded-[8px] mt-4">
+                Заказать звонок
+            </a>
+            <!-- Mobile Theme Toggle -->
+            <button id="mobile-theme-toggle" class="mt-4 flex items-center justify-center gap-2 p-3 w-full rounded-[8px] bg-primary/10 dark:bg-white/10 text-primary dark:text-white font-medium transition-all">
+                Сменить тему
+            </button>
+        </nav>
+    </div>
+
+    <section class="relative w-full min-h-[100svh] flex items-center pt-[80px] pb-[60px] z-10">
+        <!-- Background Image with Theme-Aware Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="ЖК УРАЛ" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40 dark:bg-black/65 transition-colors duration-500"></div>
+        </div>
+        
+        <div class="w-full max-w-[1140px] mx-auto px-4 lg:px-0 flex flex-col items-center text-center relative z-10">
+            
+            <!-- Исправленная карточка: убрали glass-card и задали жесткий темный блюр для контраста -->
+            <div class="bg-black/30 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] p-[40px] md:p-[60px] rounded-[24px] max-w-[900px] relative overflow-hidden fade-in-up obs-target">
+                <div class="absolute top-0 left-[-50%] w-[200%] h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-50"></div>
+                
+                <h1 class="text-[36px] md:text-[52px] lg:text-[64px] leading-[1.1] tracking-[-1px] font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-white/70 mb-[24px]">
+                    Жилой комплекс<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-secondary">УРАЛ</span>
+                </h1>
+                <p class="text-[16px] lg:text-[20px] leading-[1.6] text-white/80 mb-[40px] max-w-[600px] mx-auto font-light">
+                    Стильные архитектурные решения, функциональные планировки и развитая инфраструктура. Ваш идеальный дом в комфорт-классе.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto px-4 sm:px-0">
+                    <a href="#layouts" class="btn-liquid primary px-[40px] py-[16px] text-[16px] font-medium rounded-[12px] w-full sm:w-auto text-white">
+                        Выбрать квартиру
+                    </a>
+                    <a href="#why-us" class="btn-liquid text-white px-[34px] py-[16px] text-[16px] font-medium rounded-[12px] w-full sm:w-auto border-white/30 hover:border-white bg-white/10">
+                        Узнать больше
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="relative py-[40px] z-10 border-y border-primary/10 dark:border-white/5 bg-white/40 dark:bg-black/20 backdrop-blur-sm transition-colors duration-500">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-primary/10 dark:divide-white/10 text-center">
+                <div class="fade-in-up obs-target" style="transition-delay: 0.1s;">
+                    <div class="text-[36px] lg:text-[48px] font-bold text-secondary mb-1 tracking-tight">2</div>
+                    <div class="text-[14px] text-primary/50 dark:text-white/50 uppercase tracking-widest">Уровня парковки</div>
+                </div>
+                <div class="fade-in-up obs-target" style="transition-delay: 0.2s;">
+                    <div class="text-[28px] lg:text-[36px] font-bold text-primary dark:text-primary-light mb-2 mt-2 tracking-tight">Садик</div>
+                    <div class="text-[14px] text-primary/50 dark:text-white/50 uppercase tracking-widest">На территории</div>
+                </div>
+                <div class="fade-in-up obs-target" style="transition-delay: 0.3s;">
+                    <div class="text-[36px] lg:text-[48px] font-bold text-secondary mb-1 tracking-tight">100%</div>
+                    <div class="text-[14px] text-primary/50 dark:text-white/50 uppercase tracking-widest">Безопасность</div>
+                </div>
+                <div class="fade-in-up obs-target" style="transition-delay: 0.4s;">
+                    <div class="text-[28px] lg:text-[36px] font-bold text-primary dark:text-primary-light mb-2 mt-2 tracking-tight">Комфорт</div>
+                    <div class="text-[14px] text-primary/50 dark:text-white/50 uppercase tracking-widest">Класс жилья</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="py-[80px] lg:py-[120px] relative z-10">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[60px] items-center">
+                <div class="fade-in-up obs-target">
+                    <h2 class="text-[32px] lg:text-[44px] font-bold text-primary dark:text-white mb-[24px]">Почему выбирают <span class="text-secondary">ЖК УРАЛ</span></h2>
+                    <p class="text-[16px] text-[#1E1E1E]/70 dark:text-white/70 leading-[1.6] mb-[40px] font-light">Проект, в котором продумана каждая деталь: от стильных архитектурных решений до насыщенной внутренней инфраструктуры для всей семьи.</p>
+                    
+                    <div class="space-y-[24px]">
+                        <div class="flex items-start gap-4">
+                            <div class="w-[48px] h-[48px] shrink-0 rounded-[12px] bg-primary/10 dark:bg-primary/20 border border-primary/20 dark:border-primary/30 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A7A64" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-[18px] font-semibold text-primary dark:text-white mb-1">Собственный детский садик</h4>
+                                <p class="text-[14px] text-[#1E1E1E]/60 dark:text-white/60 font-light">Вам больше не нужно тратить время на дорогу — детский сад находится прямо на территории жилого комплекса.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-[48px] h-[48px] shrink-0 rounded-[12px] bg-secondary/10 dark:bg-secondary/20 border border-secondary/20 dark:border-secondary/30 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C47A4A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-[18px] font-semibold text-primary dark:text-white mb-1">Двухуровневая парковка</h4>
+                                <p class="text-[14px] text-[#1E1E1E]/60 dark:text-white/60 font-light">Теплый и безопасный паркинг для вашего автомобиля. Спуститься к машине можно прямо на лифте.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-[48px] h-[48px] shrink-0 rounded-[12px] bg-primary/10 dark:bg-primary/20 border border-primary/20 dark:border-primary/30 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A7A64" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-[18px] font-semibold text-primary dark:text-white mb-1">Отличная транспортная доступность</h4>
+                                <p class="text-[14px] text-[#1E1E1E]/60 dark:text-white/60 font-light">Удобный выезд на ключевые улицы города. Всё необходимое для комфортной жизни — в шаговой доступности.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-in-up obs-target delay-200">
+                    <div class="glass-card p-3 rounded-[24px] relative z-10">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Архитектура комплекса" class="w-full h-auto aspect-[4/5] object-cover rounded-[16px]">
+                    </div>
+                    <!-- Floating Badge: Возвращено УТП про сдачу в срок -->
+                    <div class="absolute -bottom-6 -left-6 glass-panel px-6 py-4 rounded-[16px] z-20 animate-float border-l-2 border-l-secondary flex items-center gap-4">
+                        <div class="text-[32px] font-bold text-primary dark:text-white">100%</div>
+                        <div class="text-[12px] text-primary/70 dark:text-white/70 uppercase leading-tight tracking-wider">Сдача точно<br>в срок</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layouts" class="py-[80px] relative z-10 bg-primary/5 dark:bg-white/5 border-y border-primary/5 dark:border-white/5">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="flex flex-col items-center text-center mb-[40px] fade-in-up obs-target">
+                <h2 class="text-[32px] lg:text-[44px] font-bold text-primary dark:text-white mb-[16px]">Выберите свою квартиру</h2>
+                <p class="text-[16px] text-primary/60 dark:text-white/60 max-w-[500px] font-light mb-[32px]">От студий до 3-комнатных квартир с продуманными и функциональными планировками</p>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-3" id="layout-filters">
+                    <button data-filter="1" class="layout-filter-btn px-[24px] py-[10px] rounded-[8px] bg-primary text-white border border-primary text-[15px] font-medium transition-all">1-комнатные</button>
+                    <button data-filter="2" class="layout-filter-btn px-[24px] py-[10px] rounded-[8px] bg-transparent text-primary dark:text-white border border-primary/30 dark:border-white/30 text-[15px] font-medium hover:bg-primary/10 dark:hover:bg-white/10 transition-all">2-комнатные</button>
+                    <button data-filter="3" class="layout-filter-btn px-[24px] py-[10px] rounded-[8px] bg-transparent text-primary dark:text-white border border-primary/30 dark:border-white/30 text-[15px] font-medium hover:bg-primary/10 dark:hover:bg-white/10 transition-all">3-комнатные</button>
+                </div>
+            </div>
+
+            <!-- Grid container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[20px]" id="layouts-grid">
+                
+                <!-- Room 1 - Card 1 -->
+                <div data-rooms="1" class="layout-card glass-card rounded-[24px] overflow-hidden flex flex-col p-[8px] text-primary dark:text-white">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="1-комнатная" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="text-[16px] font-bold mb-[8px]">1-комнатная, 36,77 м²</h4>
+                        <p class="text-[13px] opacity-70 mb-[20px] flex-grow font-light leading-relaxed">Компактная и функциональная планировка для современной жизни.</p>
+                        <button onclick="scrollToContact()" class="w-full btn-liquid primary py-[10px] rounded-[12px] text-[14px] font-medium transition-colors">Узнать стоимость</button>
+                    </div>
+                </div>
+
+                <!-- Room 1 - Card 2 -->
+                <div data-rooms="1" class="layout-card glass-card rounded-[24px] overflow-hidden flex flex-col p-[8px] text-primary dark:text-white">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="1-комнатная" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="text-[16px] font-bold mb-[8px]">1-комнатная, 36,97 м²</h4>
+                        <p class="text-[13px] opacity-70 mb-[20px] flex-grow font-light leading-relaxed">Удобная однокомнатная квартира с продуманным зонированием.</p>
+                        <button onclick="scrollToContact()" class="w-full btn-liquid primary py-[10px] rounded-[12px] text-[14px] font-medium transition-colors">Узнать стоимость</button>
+                    </div>
+                </div>
+
+                <!-- Room 1 - Card 3 -->
+                <div data-rooms="1" class="layout-card glass-card rounded-[24px] overflow-hidden flex flex-col p-[8px] text-primary dark:text-white">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1de2d9d00c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="1-комнатная" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="text-[16px] font-bold mb-[8px]">1-комнатная, 37,61 м²</h4>
+                        <p class="text-[13px] opacity-70 mb-[20px] flex-grow font-light leading-relaxed">Эргономичная планировка с оптимальным использованием пространства.</p>
+                        <button onclick="scrollToContact()" class="w-full btn-liquid primary py-[10px] rounded-[12px] text-[14px] font-medium transition-colors">Узнать стоимость</button>
+                    </div>
+                </div>
+
+                <!-- Room 1 - Card 4 -->
+                <div data-rooms="1" class="layout-card glass-card rounded-[24px] overflow-hidden flex flex-col p-[8px] text-primary dark:text-white">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="1-комнатная" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="text-[16px] font-bold mb-[8px]">1-комнатная, 47,14 м²</h4>
+                        <p class="text-[13px] opacity-70 mb-[20px] flex-grow font-light leading-relaxed">Просторная однокомнатная квартира для тех, кто ценит комфорт.</p>
+                        <button onclick="scrollToContact()" class="w-full btn-liquid primary py-[10px] rounded-[12px] text-[14px] font-medium transition-colors">Узнать стоимость</button>
+                    </div>
+                </div>
+
+                <!-- Room 2 - Card 1 -->
+                <div data-rooms="2" class="layout-card glass-card rounded-[24px] overflow-hidden flex flex-col p-[8px] text-primary dark:text-white hidden">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="2-комнатная" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="text-[16px] font-bold mb-[8px]">2-комнатная, 54,20 м²</h4>
+                        <p class="text-[13px] opacity-70 mb-[20px] flex-grow font-light leading-relaxed">Светлая двухкомнатная квартира с просторной кухней-гостиной.</p>
+                        <button onclick="scrollToContact()" class="w-full btn-liquid primary py-[10px] rounded-[12px] text-[14px] font-medium transition-colors">Узнать стоимость</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz-section" class="py-[80px] lg:py-[100px] relative z-10">
+        <div class="max-w-[700px] mx-auto px-4 lg:px-0">
+            <div class="text-center mb-[40px] fade-in-up obs-target">
+                <h2 class="text-[32px] md:text-[40px] font-bold text-primary dark:text-white mb-[16px]">Подберите квартиру за 3 шага</h2>
+                <p class="text-[16px] text-primary/70 dark:text-white/70 max-w-[500px] mx-auto font-light">Ответьте на несколько вопросов, и мы подберём оптимальный вариант с актуальными ценами и акциями</p>
+            </div>
+
+            <div class="glass-card rounded-[32px] p-[24px] md:p-[40px] text-primary dark:text-white shadow-xl dark:shadow-2xl fade-in-up obs-target relative overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="w-full bg-primary/10 dark:bg-white/10 h-[2px] mb-[32px] relative">
+                    <div id="quiz-progress" class="absolute top-0 left-0 h-full bg-primary transition-all duration-500 w-[25%]"></div>
+                </div>
+
+                <!-- Manager Info -->
+                <div class="flex items-center gap-[16px] mb-[32px]">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Менеджер" class="w-[48px] h-[48px] rounded-full object-cover border border-primary/10 dark:border-white/10">
+                    <div>
+                        <div class="font-semibold text-[15px]">Гайфуллина Регина</div>
+                        <div class="text-[13px] opacity-60">Менеджер компании. Подберу для вас лучший вариант.</div>
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <div id="step-1" class="quiz-step active">
+                    <h3 class="text-[20px] font-semibold mb-[24px]">Какая комнатность вас интересует?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-[12px] mb-[24px]">
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">1-комнатная</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">2-комнатная</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">3-комнатная</button>
+                    </div>
+                    <p id="error-step-1" class="text-secondary text-[14px] mb-[20px] hidden">Пожалуйста, выберите один из вариантов</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-[14px] opacity-50">Шаг 1 из 3</span>
+                        <button onclick="validateAndGoToStep(1, 2)" class="btn-liquid primary py-[10px] px-[24px] rounded-[12px] text-[15px] font-medium transition-colors">Далее &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" class="quiz-step">
+                    <h3 class="text-[20px] font-semibold mb-[24px]">Что для вас важно в квартире?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-[12px] mb-[24px]">
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[16px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">Удобные планировки</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[16px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">Возможность выбрать отделку</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[16px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">Наличие балкона или лоджии</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[16px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">Наличие кладовых</button>
+                    </div>
+                    <p id="error-step-2" class="text-secondary text-[14px] mb-[20px] hidden">Пожалуйста, выберите один из вариантов</p>
+                    <div class="flex justify-between items-center">
+                        <button onclick="goToStep(1)" class="text-secondary hover:text-primary dark:hover:text-white py-[10px] px-[16px] border border-secondary/30 hover:border-primary dark:hover:border-white rounded-[12px] text-[15px] transition-colors">&larr; Назад</button>
+                        <span class="text-[14px] opacity-50">Шаг 2 из 3</span>
+                        <button onclick="validateAndGoToStep(2, 3)" class="btn-liquid primary py-[10px] px-[24px] rounded-[12px] text-[15px] font-medium transition-colors">Далее &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step-3" class="quiz-step">
+                    <h3 class="text-[20px] font-semibold mb-[24px]">Когда планируете приобретение?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-[12px] mb-[24px]">
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">В ближайшее время</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center">В течение 3-6 месяцев</button>
+                        <button class="quiz-option border border-primary/20 dark:border-white/20 py-[12px] px-[16px] rounded-[12px] text-[15px] hover:border-primary dark:hover:border-white transition-colors text-center sm:col-span-2 md:col-span-1">Ещё определяюсь</button>
+                    </div>
+                    <p id="error-step-3" class="text-secondary text-[14px] mb-[20px] hidden">Пожалуйста, выберите один из вариантов</p>
+                    <div class="flex justify-between items-center">
+                        <button onclick="goToStep(2)" class="text-secondary hover:text-primary dark:hover:text-white py-[10px] px-[16px] border border-secondary/30 hover:border-primary dark:hover:border-white rounded-[12px] text-[15px] transition-colors">&larr; Назад</button>
+                        <span class="text-[14px] opacity-50">Шаг 3 из 3</span>
+                        <button onclick="validateAndGoToStep(3, 4)" class="btn-liquid primary py-[10px] px-[24px] rounded-[12px] text-[15px] font-medium transition-colors">Далее &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 (Final Form) -->
+                <div id="step-4" class="quiz-step">
+                    <h3 class="text-[20px] font-semibold mb-[12px]">Получите подборку с ценами и акциями</h3>
+                    <p class="text-[14px] opacity-70 mb-[24px]">Оставьте номер телефона — мы пришлём варианты по вашим параметрам</p>
+                    <form onsubmit="handleQuizSubmit(event)" class="flex flex-col gap-[16px] mb-[24px]">
+                        <input type="text" required placeholder="Ваше имя" class="w-full glass-input rounded-[12px] px-[20px] py-[14px] text-[16px] placeholder:text-primary/40 dark:placeholder:text-white/40">
+                        <input type="tel" required placeholder="+7 (999) 999-99-99" class="w-full glass-input rounded-[12px] px-[20px] py-[14px] text-[16px] placeholder:text-primary/40 dark:placeholder:text-white/40">
+                        <button type="submit" class="w-full btn-liquid primary py-[16px] rounded-[12px] text-[16px] font-bold transition-colors mt-[8px]">Получить подборку</button>
+                    </form>
+                    <div class="flex justify-start">
+                        <span class="text-[14px] opacity-50">Шаг 4 из 3</span>
+                    </div>
+                </div>
+
+                <!-- Success State -->
+                <div id="step-success" class="quiz-step text-center py-[40px]">
+                    <svg class="w-16 h-16 text-primary dark:text-white mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h3 class="text-[24px] font-bold mb-[8px]">Заявка принята!</h3>
+                    <p class="opacity-70">Менеджер свяжется с вами в течение 5 минут для консультации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW INFRASTRUCTURE SECTION -->
+    <section id="infrastructure" class="py-[80px] lg:py-[120px] relative z-10">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="text-center mb-[50px] fade-in-up obs-target">
+                <h2 class="text-[32px] lg:text-[44px] font-bold text-primary dark:text-white mb-[16px]">Инфраструктура рядом</h2>
+                <p class="text-[16px] text-primary/70 dark:text-white/70 max-w-[650px] mx-auto font-light leading-[1.6]">
+                    На расстоянии нескольких минут — ТРЦ «СБС Мегамолл», «Галактика», парк «Краснодар», фитнес-центры и скверы. До детсадов и школ — пять минут.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-[30px]">
+                <!-- Infrastructure List (Left Column) -->
+                <div class="lg:col-span-5 flex flex-col gap-[16px]">
+                    
+                    <div class="glass-card p-[24px] rounded-[16px] fade-in-up obs-target flex flex-col justify-center">
+                        <h4 class="text-[18px] font-bold text-primary dark:text-white mb-[6px]">Гипермаркет «Ашан»</h4>
+                        <p class="text-[14px] text-primary/60 dark:text-white/60">4 минуты на машине</p>
+                    </div>
+                    
+                    <div class="glass-card p-[24px] rounded-[16px] fade-in-up obs-target flex flex-col justify-center" style="transition-delay: 0.1s">
+                        <h4 class="text-[18px] font-bold text-primary dark:text-white mb-[6px]">Детский сад №77</h4>
+                        <p class="text-[14px] text-primary/60 dark:text-white/60">5 минут на машине</p>
+                    </div>
+                    
+                    <div class="glass-card p-[24px] rounded-[16px] fade-in-up obs-target flex flex-col justify-center" style="transition-delay: 0.2s">
+                        <h4 class="text-[18px] font-bold text-primary dark:text-white mb-[6px]">Школа №53</h4>
+                        <p class="text-[14px] text-primary/60 dark:text-white/60">12 минут пешком</p>
+                    </div>
+                    
+                    <div class="glass-card p-[24px] rounded-[16px] fade-in-up obs-target flex flex-col justify-center" style="transition-delay: 0.3s">
+                        <h4 class="text-[18px] font-bold text-primary dark:text-white mb-[6px]">Городская поликлиника №17</h4>
+                        <p class="text-[14px] text-primary/60 dark:text-white/60">7 минут на машине</p>
+                    </div>
+
+                </div>
+                
+                <!-- The Modernized Map Block (Right Column) -->
+                <div class="lg:col-span-7 h-[400px] lg:h-auto rounded-[24px] overflow-hidden glass-card p-3 fade-in-up obs-target delay-200">
+                    <div class="w-full h-full rounded-[16px] overflow-hidden relative">
+                        <iframe src="https://yandex.ru/map-widget/v1/?ll=39.055811%2C45.034547&z=15&pt=39.055811,45.034547,pm2vlm" width="100%" height="100%" frameborder="0" allowfullscreen="true" class="absolute inset-0 w-full h-full yandex-map"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED CONTACTS SECTION (Map moved to Infrastructure) -->
+    <section id="contacts" class="py-[80px] lg:py-[120px] relative z-10">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="glass-card rounded-[32px] overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    
+                    <!-- Form and Contacts List -->
+                    <div class="p-[40px] lg:p-[64px] flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-primary/10 dark:border-white/10">
+                        <h2 class="text-[32px] lg:text-[40px] font-bold text-primary dark:text-white mb-[16px]">Отдел продаж</h2>
+                        <p class="text-[15px] text-primary/60 dark:text-white/60 mb-[32px] font-light">Оставьте контакты, и мы перезвоним в течение 5 минут.</p>
+                        
+                        <form id="lead-form" class="flex flex-col gap-[16px] mb-[40px]" onsubmit="handleFormSubmit(event)">
+                            <input type="text" id="name" required placeholder="Ваше имя" class="w-full glass-input rounded-[12px] px-[20px] py-[14px] text-[16px] placeholder:text-primary/40 dark:placeholder:text-white/40">
+                            <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__" class="w-full glass-input rounded-[12px] px-[20px] py-[14px] text-[16px] placeholder:text-primary/40 dark:placeholder:text-white/40">
+                            <button type="submit" class="w-full btn-liquid primary px-[36px] py-[16px] mt-[8px] text-[16px] font-bold rounded-[12px]">
+                                Жду звонка
+                            </button>
+                        </form>
+
+                        <div id="success-msg" class="hidden flex-col items-center justify-center text-center py-8 glass-panel rounded-[12px] mb-[40px]">
+                            <svg class="w-12 h-12 text-secondary mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h4 class="text-[20px] font-bold text-primary dark:text-white mb-1">Заявка принята</h4>
+                            <p class="text-[14px] text-primary/60 dark:text-white/60">Менеджер скоро свяжется с вами.</p>
+                        </div>
+
+                        <div class="space-y-[16px]">
+                            <div class="flex items-center gap-4 text-primary/80 dark:text-white/80">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C47A4A" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>г. Краснодар, ул. Уральская, 87/7</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-primary/80 dark:text-white/80">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C47A4A" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <a href="tel:+78612052497" class="text-[20px] font-semibold hover:text-secondary transition-colors">+7 (861) 205-24-97</a>
+                            </div>
+                            <div class="flex items-center gap-4 text-primary/80 dark:text-white/80">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C47A4A" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span>Пн-Вс: 09:00 - 20:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Atmospheric Photo replacement for the map -->
+                    <div class="hidden lg:block relative p-6">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Интерьер" class="w-full h-full object-cover rounded-[20px]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent m-6 rounded-[20px] pointer-events-none"></div>
+                        <div class="absolute bottom-12 left-12 right-12 text-white">
+                            <h3 class="text-[24px] font-bold mb-2 drop-shadow-md">Новый уровень комфорта</h3>
+                            <p class="text-[15px] font-light opacity-90">Наши менеджеры помогут выбрать идеальную планировку для вашей семьи.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-[80px] pb-[40px] border-t border-primary/10 dark:border-white/10 relative z-10 glass-panel">
+        <div class="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[40px] mb-[60px]">
+                
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-[24px]">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" class="stroke-primary dark:stroke-white" stroke-width="2"/>
+                            <path d="M8 14L12 10L16 14" stroke="#C47A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="text-[24px] font-bold tracking-tight text-primary dark:text-white">ЖК УРАЛ</span>
+                    </a>
+                    <p class="text-[14px] text-primary/50 dark:text-white/50 leading-[1.6] max-w-[250px] font-light">
+                        Архитектура, опережающая время. Комфорт-класс нового поколения.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-[12px]">
+                    <h5 class="text-[16px] font-semibold text-primary dark:text-white mb-[8px] uppercase tracking-wider">Навигация</h5>
+                    <a href="#why-us" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Преимущества</a>
+                    <a href="#layouts" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Планировки</a>
+                    <a href="#contacts" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Контакты</a>
+                </div>
+
+                <div class="flex flex-col gap-[12px]">
+                    <h5 class="text-[16px] font-semibold text-primary dark:text-white mb-[8px] uppercase tracking-wider">Правовая инфо</h5>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Проектная декларация</a>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Разрешение на строительство</a>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Конфиденциальность</a>
+                </div>
+
+                <div class="flex flex-col gap-[12px]">
+                    <h5 class="text-[16px] font-semibold text-primary dark:text-white mb-[8px] uppercase tracking-wider">Соцсети</h5>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">Telegram</a>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">ВКонтакте</a>
+                    <a href="#" class="text-[14px] text-primary/60 dark:text-white/60 hover:text-secondary transition-colors">YouTube</a>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-primary/10 dark:border-white/10 pt-[24px] text-center">
+                <p class="text-[13px] text-primary/40 dark:text-white/40 font-light">&copy; 2024 ЖК «УРАЛ». Не является публичной офертой.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
